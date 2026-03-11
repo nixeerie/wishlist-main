@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Wishlist{% endblock %}
+{% block content %}
+<div class="container">
+  {% if logged_in %}
+  <div class="actions">
+    <a href="{{ url_for('add_item') }}" class="btn btn-primary">Add Item</a>
+    <a href="{{ url_for('manage') }}" class="btn btn-secondary">Manage</a>
+  </div>
+  <p>Quick start: add something or head over to Manage when you're ready to adjust entries.</p>
+  {% else %}
+  <p>Log in to add, edit or delete items. You can still view the wishlist below.</p>
+  {% endif %}
+
+  <!-- wishlist items as cards -->
+  <div class="wishlist-grid">
+    {% for item in items %}
+    <div class="card">
+      <div class="card-header">
+        <h3>{{ item.title }}</h3>
+        <span class="priority">Priority: {{ item.priority }}</span>
+      </div>
+      <div class="card-body">
+        {% if item.image_url %}
+        <img class="card-image" src="{{ item.image_url }}" alt="{{ item.title }}">
+        {% endif %}
+        <p class="description">{{ item.description or 'No description' }}</p>
+        <div class="card-meta">
+          <span><strong>Category:</strong> {{ item.category }}</span>
+          <span><strong>Status:</strong> {{ item.status }}</span>
+          {% if item.timeframe %}
+          <span><strong>Timeframe:</strong> {{ item.timeframe }}</span>
+          {% endif %}
+          <span><strong>Added:</strong> {{ item.date_added }}</span>
+        </div>
+        {% if item.link_url %}
+        <a class="card-link" href="{{ item.link_url }}" target="_blank" rel="noopener noreferrer">View Link</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Edit Item - Wishlist{% endblock %}
+{% block content %}
+<div class="container">
+  <a href="{{ url_for('home') }}" class="btn btn-secondary" style="margin-bottom:20px;">← Back to Wishlist</a>
+  <form method="POST">
+    <div class="form-group">
+      <label for="title">Title:</label>
+      <input type="text" id="title" name="title" required value="{{ item.title }}">
+    </div>
+    
+    <div class="form-group">
+      <label for="description">Description:</label>
+      <textarea id="description" name="description">{{ item.description }}</textarea>
+    </div>
+    
+    <div class="form-group">
+      <label for="category">Category:</label>
+      <input type="text" id="category" name="category" required value="{{ item.category }}">
+    </div>
+    
+    <div class="form-group">
+      <label for="status">Status:</label>
+      <select id="status" name="status">
+        <option value="open" {% if item.status == 'open' %}selected{% endif %}>Open</option>
+        <option value="closed" {% if item.status == 'closed' %}selected{% endif %}>Closed</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label for="priority">Priority:</label>
+      <input type="number" id="priority" name="priority" value="{{ item.priority }}" min="1">
+    </div>
+    
+    <div class="form-group">
+      <label for="image_url">Image URL:</label>
+      <input type="url" id="image_url" name="image_url" value="{{ item.image_url }}">
+    </div>
+    
+    <div class="form-group">
+      <label for="link_url">Link URL:</label>
+      <input type="url" id="link_url" name="link_url" value="{{ item.link_url }}">
+    </div>
+    
+    <div class="form-group">
+      <label for="timeframe">Timeframe (YYYY-MM-DD):</label>
+      <input type="date" id="timeframe" name="timeframe" value="{{ item.timeframe }}">
+    </div>
+    
+    <button type="submit" class="btn btn-success">Update Item</button>
+    <a href="{{ url_for('home') }}" class="btn btn-secondary" style="margin-left:10px;">Cancel</a>
+  </form>
+</div>
+{% endblock %}
